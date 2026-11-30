@@ -7,16 +7,24 @@ import { Package, ArrowLeft, Loader, CheckCircle, Download } from "lucide-react"
 interface Product {
   id: number;
   title: string;
-  author: string;
-  description: string;
+  author: string | null;
+  description: string | null;
   price: number;
   cover_image: string | null;
   category: string;
 }
 
-export default function ProductDetail({ id }: { id: string }) {
-  const [product, setProduct] = useState<Product | null>(null);
-  const [loading, setLoading] = useState(true);
+export default function ProductDetail({
+  id,
+  initialProduct,
+}: {
+  id: string;
+  initialProduct?: Product;
+}) {
+  // Server component passes the product so the page renders immediately
+  // (and is fully crawlable); fall back to the client fetch if absent.
+  const [product, setProduct] = useState<Product | null>(initialProduct ?? null);
+  const [loading, setLoading] = useState(!initialProduct);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [paying, setPaying] = useState(false);
   const [payStatus, setPayStatus] = useState<"idle" | "pending" | "success" | "failed">("idle");
@@ -33,7 +41,7 @@ export default function ProductDetail({ id }: { id: string }) {
   const API_URL = "/api";
 
   useEffect(() => {
-    if (!id) return;
+    if (!id || initialProduct) return;
     fetch(`${API_URL}/products/${id}`)
       .then((res) => res.json())
       .then((data) => {
@@ -44,7 +52,7 @@ export default function ProductDetail({ id }: { id: string }) {
         setError("Failed to load product");
         setLoading(false);
       });
-  }, [id, API_URL]);
+  }, [id, API_URL, initialProduct]);
 
   // Poll payment status with timeout
   const MAX_POLLS = 40; // ~2 minutes (40 * 3 seconds)
@@ -179,7 +187,7 @@ export default function ProductDetail({ id }: { id: string }) {
               {product.description}
             </p>
             <p className="text-3xl font-bold text-navy-900 mb-8">
-              KES {product.price.toLocaleString()}
+              KES {Number(product.price).toLocaleString()}
             </p>
 
             {/* Payment Section */}

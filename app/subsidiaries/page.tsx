@@ -79,6 +79,21 @@ const subsidiaries = [
     iconColor: "text-rose-600",
   },
 ];
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Our Subsidiaries",
+  description:
+    "Explore the Future Bright Ventures group — consultancy, training and academy programmes, eco-farming, travel, real estate, hospitality and CSR subsidiaries in Kenya.",
+  alternates: { canonical: "/subsidiaries" },
+  openGraph: {
+    title: "Our Subsidiaries | Future Bright Ventures Ltd",
+    description:
+      "Explore the Future Bright Ventures group — consultancy, training, eco-farming, travel, real estate, hospitality and CSR subsidiaries in Kenya.",
+    url: "/subsidiaries",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+};
 
 export default function SubsidiariesPage() {
   return (
@@ -87,7 +102,7 @@ export default function SubsidiariesPage() {
       <section className="relative py-20 md:py-28 bg-navy-900">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80"
+            src="/images/subsidiaries-hero.jpg"
             alt="Corporate network"
             className="w-full h-full object-cover opacity-15"
           />
