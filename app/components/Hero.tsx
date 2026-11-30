@@ -6,19 +6,19 @@ import { ArrowRight } from "lucide-react";
 
 const slides = [
   {
-    src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80",
+    src: "/images/hero-slide1.jpg",
     alt: "Modern corporate skyline",
   },
   {
-    src: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80",
+    src: "/images/hero-slide2.jpg",
     alt: "Business meeting",
   },
   {
-    src: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&q=80",
+    src: "/images/hero-slide3.jpg",
     alt: "Corporate office",
   },
   {
-    src: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1920&q=80",
+    src: "/images/hero-slide4.jpg",
     alt: "Team collaboration",
   },
 ];
