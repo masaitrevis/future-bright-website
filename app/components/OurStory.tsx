@@ -36,7 +36,7 @@ export default function OurStory() {
           </div>
           <div className="relative">
             <img
-              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80"
+              src="/images/story-team.jpg"
               alt="Team collaboration"
               className="rounded-xl shadow-lg w-full object-cover"
             />

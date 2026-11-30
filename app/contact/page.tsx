@@ -8,6 +8,21 @@ import {
   Send,
   ArrowRight,
 } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description:
+    "Get in touch with Future Bright Ventures Ltd — phone, WhatsApp, email or visit us in Nairobi, Kenya. We respond to enquiries about our subsidiaries, services and bookstore.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact Future Bright Ventures Ltd",
+    description:
+      "Phone, WhatsApp, email or visit us in Nairobi, Kenya.",
+    url: "/contact",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+};
 
 export default function ContactPage() {
   return (
@@ -16,7 +31,7 @@ export default function ContactPage() {
       <section className="relative py-20 md:py-28 bg-navy-900">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1423666639391-2066f3d27b28?w=1920&q=80"
+            src="/images/contact-hero.jpg"
             alt="Contact"
             className="w-full h-full object-cover opacity-15"
           />

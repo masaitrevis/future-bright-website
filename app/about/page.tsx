@@ -1,6 +1,21 @@
 import Link from "next/link";
 import { ArrowRight, Target, Eye, BookOpen, Globe, Shield, HeartHandshake } from "lucide-react";
 import Leadership from "../components/Leadership";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "The story, mission, vision and values of Future Bright Ventures Ltd — an East African conglomerate headquartered in Nairobi, Kenya, and the leadership team behind it.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Future Bright Ventures Ltd",
+    description:
+      "The story, mission, vision and values of Future Bright Ventures Ltd — an East African conglomerate headquartered in Nairobi, Kenya.",
+    url: "/about",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+};
 
 export default function AboutPage() {
   return (
@@ -9,7 +24,7 @@ export default function AboutPage() {
       <section className="relative py-20 md:py-28 bg-navy-900">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80"
+            src="/images/about-hero.jpg"
             alt="Office environment"
             className="w-full h-full object-cover opacity-15"
           />
@@ -64,7 +79,7 @@ export default function AboutPage() {
             </div>
             <div>
               <img
-                src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80"
+                src="/images/about-team.jpg"
                 alt="Business handshake"
                 className="rounded-xl shadow-lg w-full object-cover"
               />

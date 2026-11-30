@@ -1,47 +1,55 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Package, ShoppingCart, ArrowRight, Loader } from "lucide-react";
+import { Package, ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
+import { query, initDb } from "@/db/client";
+
+// Catalog is DB-backed — always render fresh, never statically prerender.
+export const dynamic = "force-dynamic";
 
 interface Product {
   id: number;
   title: string;
-  author: string;
-  description: string;
-  price: number;
+  author: string | null;
+  description: string | null;
+  price: number | string;
   cover_image: string | null;
   category: string;
 }
 
-export default function ProductsPage() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+export const metadata: Metadata = {
+  title: "Products & Services",
+  description:
+    "Discover the curated range of books, courses, consultancy and services from Future Bright Ventures Ltd, Nairobi, Kenya.",
+  alternates: { canonical: "/products" },
+  openGraph: {
+    title: "Products & Services | Future Bright Ventures Ltd",
+    description:
+      "Discover the curated range of books, courses, consultancy and services from Future Bright Ventures Ltd.",
+    url: "/products",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+};
 
-  const API_URL = "/api";
-
-  useEffect(() => {
-    fetch(`${API_URL}/products`)
-      .then((res) => res.json())
-      .then((data) => {
-        setProducts(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error(err);
-        setError("Failed to load products");
-        setLoading(false);
-      });
-  }, [API_URL]);
-
-  if (loading) {
-    return (
-      <div className="pt-32 flex items-center justify-center min-h-[60vh]">
-        <Loader className="animate-spin text-gold-600" size={32} />
-      </div>
+async function getProducts(): Promise<{ products: Product[]; error: boolean }> {
+  try {
+    await initDb();
+    const res = await query(
+      "SELECT id, title, author, description, price, cover_image, category FROM products WHERE status = 'active' ORDER BY created_at DESC"
     );
+    // node-postgres serializes DECIMAL as a string — normalize to a number
+    // so price formatting never crashes on a live catalog.
+    return {
+      products: (res.rows as Product[]).map((p) => ({ ...p, price: Number(p.price) || 0 })),
+      error: false,
+    };
+  } catch (e) {
+    console.error("[products] DB error:", e instanceof Error ? e.message : "unknown");
+    return { products: [], error: true };
   }
+}
+
+export default async function ProductsPage() {
+  const { products, error } = await getProducts();
 
   return (
     <div className="pt-20">
@@ -49,7 +57,7 @@ export default function ProductsPage() {
       <section className="relative py-20 md:py-28 bg-navy-900">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=1920&q=80"
+            src="/images/products-hero.jpg"
             alt="Books"
             className="w-full h-full object-cover opacity-15"
           />
@@ -78,9 +86,8 @@ export default function ProductsPage() {
             <div className="bg-amber-50 border border-amber-200 rounded-lg p-6 mb-8 text-center max-w-lg mx-auto">
               <p className="text-amber-800 font-semibold mb-2">⚠️ Backend Not Connected</p>
               <p className="text-amber-700 text-sm mb-3">
-                The products service is currently unavailable. Make sure the backend is running at:
+                The products service is currently unavailable.
               </p>
-              <code className="bg-amber-100 px-2 py-1 rounded text-xs text-amber-900">{API_URL}</code>
               <p className="text-amber-600 text-sm mt-3">
                 Please try again shortly.
               </p>
@@ -114,7 +121,7 @@ export default function ProductsPage() {
                 <div className="aspect-[3/4] bg-navy-50 relative overflow-hidden">
                   {product.cover_image ? (
                     <img
-                      src={`${API_URL.replace("/api", "")}${product.cover_image}`}
+                      src={product.cover_image}
                       alt={product.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
@@ -139,7 +146,7 @@ export default function ProductsPage() {
                   </p>
                   <div className="flex items-center justify-between">
                     <span className="text-lg font-bold text-navy-900">
-                      KES {product.price.toLocaleString()}
+                      KES {Number(product.price).toLocaleString()}
                     </span>
                     <Link
                       href={`/products/${product.id}`}
