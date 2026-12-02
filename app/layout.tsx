@@ -14,7 +14,7 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
 });
 
-const SITE_URL = "https://fbrightventures.co.ke";
+const SITE_URL = "https://www.fbrightventures.co.ke";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

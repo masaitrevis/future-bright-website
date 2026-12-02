@@ -16,7 +16,7 @@ interface Product {
   category: string;
 }
 
-const SITE_URL = "https://fbrightventures.co.ke";
+const SITE_URL = "https://www.fbrightventures.co.ke";
 
 async function getProduct(id: string): Promise<Product | null> {
   const numericId = parseInt(id, 10);
