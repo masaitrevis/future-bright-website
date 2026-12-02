@@ -70,7 +70,9 @@ export default function Footer() {
                 },
                 {
                   name: "Bright Eco-Farms",
-                  url: "https://brightecofarms.com",
+                  // External domain is dead (NXDOMAIN) — link to the internal
+                  // subsidiaries overview until a live site exists.
+                  url: "/subsidiaries",
                 },
                 
                 {
@@ -83,7 +85,8 @@ export default function Footer() {
                 },
                 {
                   name: "Bright Homes & Resort",
-                  url: "https://brighthomesresort.com",
+                  // External domain is dead (NXDOMAIN) — internal overview link.
+                  url: "/subsidiaries",
                 },
                 {
                   name: "Outdoor Events & Team Building",
@@ -97,8 +100,8 @@ export default function Footer() {
                 <li key={subsidiary.name}>
                   <a
                     href={subsidiary.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={subsidiary.url.startsWith("http") ? "_blank" : undefined}
+                    rel={subsidiary.url.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="text-sm text-white/60 hover:text-white hover:underline transition-colors"
                   >
                     {subsidiary.name}
