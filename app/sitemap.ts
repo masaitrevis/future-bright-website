@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { query } from "@/db/client";
 
-const SITE_URL = "https://fbrightventures.co.ke";
+const SITE_URL = "https://www.fbrightventures.co.ke";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
