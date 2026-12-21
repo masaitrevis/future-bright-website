@@ -72,7 +72,7 @@ export default function Footer() {
                   name: "Bright Eco-Farms",
                   // External domain is dead (NXDOMAIN) — link to the internal
                   // subsidiaries overview until a live site exists.
-                  url: "/subsidiaries",
+                  url: "https://farms.fbrightventures.co.ke/",
                 },
                 
                 {
