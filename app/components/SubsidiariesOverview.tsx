@@ -55,7 +55,7 @@ const subsidiaries = [
     icon: TreePine,
     title: "Bright Eco-Farms",
     desc: "Sustainable agriculture, tree planting & green innovation for a better tomorrow.",
-    href: "farms.fbrightventures.co.ke",
+    href: "https://farms.fbrightventures.co.ke/",
     hasWebsite: true,
     color: "bg-green-50",
     iconColor: "text-green-600",
