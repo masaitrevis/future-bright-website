@@ -1,8 +1,6 @@
 import Link from "next/link";
+import SubsidiaryCard from "./SubsidiaryCard";
 import {
-  ExternalLink,
-  Home,
-  GraduationCap,
   Car,
   Building2,
   TreePine,
@@ -98,66 +96,9 @@ export default function SubsidiariesOverview() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {subsidiaries.map((s) => {
-            const Icon = s.icon;
-            return (
-              <div
-                key={s.title}
-                className={`group relative bg-white border rounded-xl p-6 md:p-8 hover:shadow-lg transition-all duration-300 flex flex-col ${
-                  s.highlight
-                    ? "border-gold-400 shadow-md"
-                    : "border-navy-100 hover:border-gold-300"
-                }`}
-              >
-                {s.highlight && (
-                  <span className="absolute top-4 right-4 inline-flex items-center gap-1 text-xs font-semibold bg-gold-100 text-gold-700 px-2 py-1 rounded-full">
-                    <ExternalLink size={12} />
-                    Visit Site
-                  </span>
-                )}
-                {Icon && (
-                  <div
-                    className={`w-12 h-12 rounded-lg ${s.color} flex items-center justify-center mb-4`}
-                  >
-                    <Icon size={24} className={s.iconColor} />
-                  </div>
-                )}
-                {s.image && (
-                  <div className="mb-4 h-20 flex items-center justify-start">
-                    <img
-                      src={s.image}
-                      alt={s.title + " logo"}
-                      className="h-full w-auto object-contain"
-                    />
-                  </div>
-                )}
-                <h3 className="font-display text-lg font-semibold text-navy-900 mb-2">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-navy-600 leading-relaxed mb-4 flex-grow">
-                  {s.desc}
-                </p>
-                {s.external ? (
-                  <Link
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-gold-600 hover:text-gold-700 transition-colors"
-                  >
-                    Visit Website <ExternalLink size={14} />
-                  </Link>
-                ) : (
-                  <Link
-                    href={s.href}
-                    aria-label={`Visit ${s.title}`}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-navy-800 hover:text-gold-700 transition-colors"
-                  >
-                    Visit Website <ArrowRight size={14} />
-                  </Link>
-                )}
-              </div>
-            );
-          })}
+          {subsidiaries.map((s) => (
+            <SubsidiaryCard key={s.title} subsidiary={s} />
+          ))}
         </div>
 
         <div className="text-center mt-10 md:mt-14">
