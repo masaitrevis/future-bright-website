@@ -70,8 +70,6 @@ export default function Footer() {
                 },
                 {
                   name: "Bright Eco-Farms",
-                  // External domain is dead (NXDOMAIN) — link to the internal
-                  // subsidiaries overview until a live site exists.
                   url: "https://farms.fbrightventures.co.ke/",
                 },
                 
@@ -80,21 +78,24 @@ export default function Footer() {
                   url: "https://future-bright-mu.vercel.app",
                 },
                 {
+                  name: "Bright Consultancy",
+                  url: "/contact?interest=consultancy#enquiry",
+                },
+                {
                   name: "Bright Real Estate & Property",
-                  url: "https://brightrealestate.com",
+                  url: "/contact?interest=property#enquiry",
                 },
                 {
                   name: "Bright Homes & Resort",
-                  // External domain is dead (NXDOMAIN) — internal overview link.
-                  url: "/subsidiaries",
+                  url: "/contact?interest=homes#enquiry",
                 },
                 {
                   name: "Outdoor Events & Team Building",
-                  url: "https://outdoorevents.com",
+                  url: "/contact?interest=outdoor-events#enquiry",
                 },
                 {
                   name: "Bright Foundation",
-                  url: "https://brightfoundation.org",
+                  url: "/contact?interest=foundation#enquiry",
                 },
               ].map((subsidiary) => (
                 <li key={subsidiary.name}>

@@ -24,7 +24,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+const enquiryTopics = new Map([
+  ["homes", "Bright Homes & Resort"],
+  ["consultancy", "Future Bright Consultancy"],
+  ["outdoor-events", "Outdoor Events & Team Building"],
+  ["foundation", "Bright Foundation"],
+  ["property", "Bright Real Estate & Property"],
+]);
+
+export default function ContactPage({
+  searchParams,
+}: {
+  searchParams: { interest?: string | string[] };
+}) {
+  const topic = typeof searchParams.interest === "string"
+    ? enquiryTopics.get(searchParams.interest)
+    : undefined;
   return (
     <div className="pt-20">
       {/* Hero */}
@@ -159,17 +174,17 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Form */}
-            <div className="lg:col-span-2">
+            <div id="enquiry" className="lg:col-span-2 scroll-mt-28">
               <div className="bg-navy-50 border border-navy-100 rounded-xl p-6 md:p-10">
                 <h2 className="font-display text-2xl font-bold text-navy-900 mb-2">
-                  Send a Message
+                  {topic ? `Enquire about ${topic}` : "Send a Message"}
                 </h2>
                 <p className="text-sm text-navy-500 mb-8">
                   We will get back to you within 24 hours.
                 </p>
                 <form action="https://api.web3forms.com/submit" method="POST" className="space-y-5">
                   <input type="hidden" name="access_key" value="5c530529-bf88-47f8-a24e-7abeec54d328" />
-                  <input type="hidden" name="redirect" value="https://future-bright-website-git-master-masaitrevis-projects.vercel.app/contact?sent=true" />
+                  <input type="hidden" name="redirect" value="https://www.fbrightventures.co.ke/contact?sent=true" />
                   <input type="hidden" name="subject" value="New Contact Form Submission - Future Bright Ventures" />
                   <input type="hidden" name="from_name" value="Future Bright Ventures Website" />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -210,10 +225,10 @@ export default function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-navy-700 uppercase tracking-wider mb-2">
+                    <label htmlFor="interest" className="block text-xs font-semibold text-navy-700 uppercase tracking-wider mb-2">
                       Interest
                     </label>
-                    <select name="interest" className="w-full bg-white border border-navy-200 rounded-lg px-4 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-gold-400 transition-colors appearance-none">
+                    <select id="interest" name="interest" key={topic ?? "general"} defaultValue={topic ?? "General Inquiry"} className="w-full bg-white border border-navy-200 rounded-lg px-4 py-2.5 text-sm text-navy-900 focus:outline-none focus:border-gold-400 transition-colors appearance-none">
                       <option>General Inquiry</option>
                       <option>Future Bright Consultancy</option>
                       <option>Bright Academy</option>

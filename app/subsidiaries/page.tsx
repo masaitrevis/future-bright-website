@@ -29,7 +29,7 @@ const subsidiaries = [
     title: "Bright Homes",
     desc: "Premium property management, vacation rentals & real estate solutions. Sustainable, affordable housing with a focus on community value.",
     image: "/images/logo-bright-homes.jpg",
-    href: "#",
+    href: "/contact?interest=homes#enquiry",
     external: false,
     hasWebsite: false,
     color: "bg-orange-50",
@@ -51,7 +51,7 @@ const subsidiaries = [
     icon: Building2,
     title: "Bright Consultancy",
     desc: "Operations, risk management, leadership & business transformation. We partner with organizations to optimize their operations, manage risk, and lead transformative change.",
-    href: "#",
+    href: "/contact?interest=consultancy#enquiry",
     external: false,
     hasWebsite: false,
     color: "bg-blue-50",
@@ -68,12 +68,21 @@ const subsidiaries = [
     color: "bg-green-50",
     iconColor: "text-green-600",
   },
- 
+  {
+    icon: Mountain,
+    title: "Outdoor Events & Team Building",
+    desc: "Hiking, team retreats and nature-based leadership experiences across East Africa.",
+    href: "/contact?interest=outdoor-events#enquiry",
+    external: false,
+    hasWebsite: false,
+    color: "bg-indigo-50",
+    iconColor: "text-indigo-600",
+  },
   {
     icon: Heart,
     title: "Bright Foundation",
     desc: "CSR: community empowerment, education & environmental conservation. Our foundation drives social impact through scholarships, community programs, and conservation projects.",
-    href: "#",
+    href: "/contact?interest=foundation#enquiry",
     external: false,
     hasWebsite: false,
     color: "bg-rose-50",
@@ -117,8 +126,7 @@ export default function SubsidiariesPage() {
             Our Subsidiaries
           </h1>
           <p className="text-lg text-white/60 max-w-2xl mx-auto">
-            Eight specialized companies. One shared vision. Explore the breadth of
-            Future Bright Ventures.
+            Explore our companies and get in touch about the services you need.
           </p>
         </div>
       </section>
@@ -178,9 +186,13 @@ export default function SubsidiariesPage() {
                       Visit Website <ArrowRight size={14} />
                     </Link>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-sm font-medium text-navy-300">
-                      Website Coming Soon
-                    </span>
+                    <Link
+                      href={s.href}
+                      aria-label={`Enquire now about ${s.title}`}
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-navy-800 hover:text-gold-700 transition-colors"
+                    >
+                      Enquire now <ArrowRight size={14} />
+                    </Link>
                   )}
                 </div>
               );

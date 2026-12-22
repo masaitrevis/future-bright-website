@@ -27,7 +27,7 @@ const subsidiaries = [
     title: "Bright Homes",
     desc: "Premium property management, vacation rentals, and real estate solutions. Unleash your wanderlust with curated stays.",
     image: "/images/logo-bright-homes.jpg",
-    href: "#",
+    href: "/contact?interest=homes#enquiry",
     hasWebsite: false,
     color: "bg-orange-50",
     iconColor: "text-orange-600",
@@ -46,7 +46,7 @@ const subsidiaries = [
     icon: Building2,
     title: "Bright Consultancy",
     desc: "Operations, risk management, leadership & business transformation advisory services.",
-    href: "#",
+    href: "/contact?interest=consultancy#enquiry",
     hasWebsite: false,
     color: "bg-blue-50",
     iconColor: "text-blue-600",
@@ -64,7 +64,7 @@ const subsidiaries = [
     icon: Mountain,
     title: "Outdoor Events & Team Building",
     desc: "Hiking, team retreats & nature-based leadership experiences across East Africa.",
-    href: "#",
+    href: "/contact?interest=outdoor-events#enquiry",
     hasWebsite: false,
     color: "bg-indigo-50",
     iconColor: "text-indigo-600",
@@ -73,7 +73,7 @@ const subsidiaries = [
     icon: Heart,
     title: "Bright Foundation",
     desc: "CSR: community empowerment, education & environmental conservation.",
-    href: "#",
+    href: "/contact?interest=foundation#enquiry",
     hasWebsite: false,
     color: "bg-rose-50",
     iconColor: "text-rose-600",
@@ -147,9 +147,13 @@ export default function SubsidiariesOverview() {
                     Visit Website <ExternalLink size={14} />
                   </Link>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-sm font-medium text-navy-300">
-                    Website Coming Soon
-                  </span>
+                  <Link
+                    href={s.href}
+                    aria-label={`Enquire now about ${s.title}`}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-navy-800 hover:text-gold-700 transition-colors"
+                  >
+                    Enquire now <ArrowRight size={14} />
+                  </Link>
                 )}
               </div>
             );
