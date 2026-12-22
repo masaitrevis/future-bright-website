@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/contactEmail";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import type { Metadata } from "next";
@@ -91,7 +92,7 @@ const organizationJsonLd = {
     addressLocality: "Nairobi",
     addressCountry: "KE",
   },
-  email: "bmasai@fbrightventures.com",
+  email: contactEmail,
   telephone: "+254720938031",
   sameAs: [
     "https://www.tiktok.com/@FUTUREBRIGHTVENTURES",

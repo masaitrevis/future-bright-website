@@ -17,7 +17,7 @@ const subsidiaries = [
     title: "Bright Elite Tours & Travels",
     desc: "Executive mobility, chauffeur services, corporate driver outsourcing & elite driver training across Kenya and East Africa.",
     href: "https://future-bright-mu.vercel.app",
-    hasWebsite: true,
+    external: true,
     color: "bg-gold-50",
     iconColor: "text-gold-600",
     highlight: true,
@@ -27,8 +27,8 @@ const subsidiaries = [
     title: "Bright Homes",
     desc: "Premium property management, vacation rentals, and real estate solutions. Unleash your wanderlust with curated stays.",
     image: "/images/logo-bright-homes.jpg",
-    href: "/contact?interest=homes#enquiry",
-    hasWebsite: false,
+    href: "/subsidiaries/bright-homes",
+    external: false,
     color: "bg-orange-50",
     iconColor: "text-orange-600",
   },
@@ -38,7 +38,7 @@ const subsidiaries = [
     desc: "Elite training and leadership development. Building the next generation of certified professionals through world-class education.",
     image: "/images/logo-bright-academy.jpg",
     href: "https://bright-academy-kappa.vercel.app/",
-    hasWebsite: true,
+    external: true,
     color: "bg-amber-50",
     iconColor: "text-amber-600",
   },
@@ -46,8 +46,8 @@ const subsidiaries = [
     icon: Building2,
     title: "Bright Consultancy",
     desc: "Operations, risk management, leadership & business transformation advisory services.",
-    href: "/contact?interest=consultancy#enquiry",
-    hasWebsite: false,
+    href: "/subsidiaries/bright-consultancy",
+    external: false,
     color: "bg-blue-50",
     iconColor: "text-blue-600",
   },
@@ -56,7 +56,7 @@ const subsidiaries = [
     title: "Bright Eco-Farms",
     desc: "Sustainable agriculture, tree planting & green innovation for a better tomorrow.",
     href: "https://farms.fbrightventures.co.ke/",
-    hasWebsite: true,
+    external: true,
     color: "bg-green-50",
     iconColor: "text-green-600",
   },
@@ -64,8 +64,8 @@ const subsidiaries = [
     icon: Mountain,
     title: "Outdoor Events & Team Building",
     desc: "Hiking, team retreats & nature-based leadership experiences across East Africa.",
-    href: "/contact?interest=outdoor-events#enquiry",
-    hasWebsite: false,
+    href: "/subsidiaries/outdoor-events",
+    external: false,
     color: "bg-indigo-50",
     iconColor: "text-indigo-600",
   },
@@ -73,8 +73,8 @@ const subsidiaries = [
     icon: Heart,
     title: "Bright Foundation",
     desc: "CSR: community empowerment, education & environmental conservation.",
-    href: "/contact?interest=foundation#enquiry",
-    hasWebsite: false,
+    href: "/subsidiaries/bright-foundation",
+    external: false,
     color: "bg-rose-50",
     iconColor: "text-rose-600",
   },
@@ -137,7 +137,7 @@ export default function SubsidiariesOverview() {
                 <p className="text-sm text-navy-600 leading-relaxed mb-4 flex-grow">
                   {s.desc}
                 </p>
-                {s.hasWebsite ? (
+                {s.external ? (
                   <Link
                     href={s.href}
                     target="_blank"
@@ -149,10 +149,10 @@ export default function SubsidiariesOverview() {
                 ) : (
                   <Link
                     href={s.href}
-                    aria-label={`Enquire now about ${s.title}`}
+                    aria-label={`Visit ${s.title}`}
                     className="inline-flex items-center gap-1 text-sm font-semibold text-navy-800 hover:text-gold-700 transition-colors"
                   >
-                    Enquire now <ArrowRight size={14} />
+                    Visit Website <ArrowRight size={14} />
                   </Link>
                 )}
               </div>

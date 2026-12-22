@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/contactEmail";
 import {
   Phone,
   Mail,
@@ -109,10 +110,10 @@ export default function ContactPage({
                   Email
                 </h3>
                 <a
-                  href="mailto:bmasai@fbrightventures.com"
+                  href={`mailto:${contactEmail}`}
                   className="text-sm text-navy-600 hover:text-gold-600 transition-colors"
                 >
-                  bmasai@fbrightventures.com
+                  {contactEmail}
                 </a>
               </div>
 

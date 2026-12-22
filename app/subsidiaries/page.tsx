@@ -19,7 +19,6 @@ const subsidiaries = [
     desc: "Executive mobility, chauffeur services & driver training. Premium professional transport for executives, corporates, and VIP clients across Nairobi and beyond.",
     href: "https://future-bright-mu.vercel.app",
     external: true,
-    hasWebsite: true,
     highlight: true,
     color: "bg-gold-50",
     iconColor: "text-gold-600",
@@ -29,9 +28,8 @@ const subsidiaries = [
     title: "Bright Homes",
     desc: "Premium property management, vacation rentals & real estate solutions. Sustainable, affordable housing with a focus on community value.",
     image: "/images/logo-bright-homes.jpg",
-    href: "/contact?interest=homes#enquiry",
+    href: "/subsidiaries/bright-homes",
     external: false,
-    hasWebsite: false,
     color: "bg-orange-50",
     iconColor: "text-orange-600",
   },
@@ -42,7 +40,6 @@ const subsidiaries = [
     image: "/images/logo-bright-academy.jpg",
     href: "https://bright-academy-kappa.vercel.app/",
     external: true,
-    hasWebsite: true,
     highlight: true,
     color: "bg-amber-50",
     iconColor: "text-amber-600",
@@ -51,9 +48,8 @@ const subsidiaries = [
     icon: Building2,
     title: "Bright Consultancy",
     desc: "Operations, risk management, leadership & business transformation. We partner with organizations to optimize their operations, manage risk, and lead transformative change.",
-    href: "/contact?interest=consultancy#enquiry",
+    href: "/subsidiaries/bright-consultancy",
     external: false,
-    hasWebsite: false,
     color: "bg-blue-50",
     iconColor: "text-blue-600",
   },
@@ -63,7 +59,6 @@ const subsidiaries = [
     desc: "Sustainable agriculture, tree planting & green innovation. We promote environmentally friendly farming practices and large-scale reforestation initiatives.",
     href: "https://farms.fbrightventures.co.ke/",
     external: true,
-    hasWebsite: true,
     highlight: true,
     color: "bg-green-50",
     iconColor: "text-green-600",
@@ -72,9 +67,8 @@ const subsidiaries = [
     icon: Mountain,
     title: "Outdoor Events & Team Building",
     desc: "Hiking, team retreats and nature-based leadership experiences across East Africa.",
-    href: "/contact?interest=outdoor-events#enquiry",
+    href: "/subsidiaries/outdoor-events",
     external: false,
-    hasWebsite: false,
     color: "bg-indigo-50",
     iconColor: "text-indigo-600",
   },
@@ -82,9 +76,8 @@ const subsidiaries = [
     icon: Heart,
     title: "Bright Foundation",
     desc: "CSR: community empowerment, education & environmental conservation. Our foundation drives social impact through scholarships, community programs, and conservation projects.",
-    href: "/contact?interest=foundation#enquiry",
+    href: "/subsidiaries/bright-foundation",
     external: false,
-    hasWebsite: false,
     color: "bg-rose-50",
     iconColor: "text-rose-600",
   },
@@ -177,23 +170,14 @@ export default function SubsidiariesPage() {
                   <p className="text-sm text-navy-600 leading-relaxed mb-4 flex-grow">
                     {s.desc}
                   </p>
-                  {s.hasWebsite ? (
-                    <Link
-                      href={s.href}
-                      {...linkProps}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-gold-600 hover:text-gold-700 transition-colors"
-                    >
-                      Visit Website <ArrowRight size={14} />
-                    </Link>
-                  ) : (
-                    <Link
-                      href={s.href}
-                      aria-label={`Enquire now about ${s.title}`}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-navy-800 hover:text-gold-700 transition-colors"
-                    >
-                      Enquire now <ArrowRight size={14} />
-                    </Link>
-                  )}
+                  <Link
+                    href={s.href}
+                    {...linkProps}
+                    aria-label={`Visit ${s.title}`}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-gold-700 hover:underline"
+                  >
+                    Visit Website <ArrowRight size={14} />
+                  </Link>
                 </div>
               );
             })}

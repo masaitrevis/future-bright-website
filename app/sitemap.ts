@@ -1,3 +1,4 @@
+import { profiles } from "./subsidiaries/profiles";
 import type { MetadataRoute } from "next";
 import { query } from "@/db/client";
 
@@ -12,6 +13,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...profiles.map(({ slug }) => ({
+      url: `${SITE_URL}/subsidiaries/${slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     { url: `${SITE_URL}/products`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/contact`, changeFrequency: "yearly", priority: 0.6 },
   ];

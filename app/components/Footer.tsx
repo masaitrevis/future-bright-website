@@ -1,5 +1,6 @@
 "use client";
 
+import { contactEmail } from "@/lib/contactEmail";
 import Link from "next/link";
 import {
   Phone,
@@ -79,7 +80,7 @@ export default function Footer() {
                 },
                 {
                   name: "Bright Consultancy",
-                  url: "/contact?interest=consultancy#enquiry",
+                  url: "/subsidiaries/bright-consultancy",
                 },
                 {
                   name: "Bright Real Estate & Property",
@@ -87,15 +88,15 @@ export default function Footer() {
                 },
                 {
                   name: "Bright Homes & Resort",
-                  url: "/contact?interest=homes#enquiry",
+                  url: "/subsidiaries/bright-homes",
                 },
                 {
                   name: "Outdoor Events & Team Building",
-                  url: "/contact?interest=outdoor-events#enquiry",
+                  url: "/subsidiaries/outdoor-events",
                 },
                 {
                   name: "Bright Foundation",
-                  url: "/contact?interest=foundation#enquiry",
+                  url: "/subsidiaries/bright-foundation",
                 },
               ].map((subsidiary) => (
                 <li key={subsidiary.name}>
@@ -143,8 +144,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2 text-sm text-white/60">
                 <Mail size={16} className="text-gold-400 shrink-0" />
-                <a href="mailto:bmasai@fbrightventures.com" className="hover:text-gold-400 transition-colors">
-                  bmasai@fbrightventures.com
+                <a href={`mailto:${contactEmail}`} className="hover:text-gold-400 transition-colors">
+                  {contactEmail}
                 </a>
               </li>
               <li className="flex items-start gap-2 text-sm text-white/60">
